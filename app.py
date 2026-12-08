@@ -5,6 +5,7 @@ from pathlib import Path
 
 from agent.workflow import run_invoice_evaluation
 from database.db import initialize_database
+from agent.repayment_analyzer import seed_repayment_history
 
 
 st.set_page_config(
@@ -16,6 +17,8 @@ st.set_page_config(
 # Initialize SQLite database and load mock records.
 try:
     initialize_database()
+    seed_repayment_history()
+
 except Exception as exc:
     st.error(f"Database initialization failed: {exc}")
     st.stop()

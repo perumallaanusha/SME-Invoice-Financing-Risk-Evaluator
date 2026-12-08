@@ -1,6 +1,5 @@
 
-from decision_engine import make_financing_decision
-
+from agent.decision_engine import make_financing_decision
 
 gst_good = {
     "format_valid": True,

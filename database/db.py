@@ -18,6 +18,7 @@ def initialize_database():
 
         schema = SCHEMA_PATH.read_text(encoding="utf-8")
         connection.executescript(schema)
+                
 
         # Fictional previously funded invoice for duplicate testing.
         connection.execute(

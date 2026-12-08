@@ -37,7 +37,13 @@ MOCK_REPAYMENTS = [
 
 def seed_repayment_history():
     with get_connection() as connection:
-        connection.execute("DELETE FROM repayment_history")
+        existing_records = connection.execute(
+            "SELECT COUNT(*) FROM repayment_history"
+        ).fetchone()[0]
+
+        if existing_records > 0:
+            print("Repayment history already exists. Skipping seed.")
+            return
 
         connection.executemany(
             """

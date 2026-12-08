@@ -1,5 +1,5 @@
 
-from risk_scorer import calculate_risk_score
+from agent.risk_scorer import calculate_risk_score
 
 
 GST_GOOD = {

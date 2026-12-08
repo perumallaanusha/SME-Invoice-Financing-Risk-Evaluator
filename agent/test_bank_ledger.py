@@ -1,5 +1,5 @@
 
-from bank_ledger_analyzer import analyze_bank_ledger
+from agent.bank_ledger_analyzer import analyze_bank_ledger
 
 
 def test_abc_traders_bank_ledger():

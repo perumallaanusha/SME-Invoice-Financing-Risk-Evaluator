@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from workflow import run_invoice_evaluation
+from agent.workflow import run_invoice_evaluation
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent

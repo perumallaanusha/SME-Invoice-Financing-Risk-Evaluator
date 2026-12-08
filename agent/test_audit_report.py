@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-from audit_report import generate_audit_report
+from agent.audit_report import generate_audit_report
 
 
 def test_audit_report_generation():
