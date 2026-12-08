@@ -3,10 +3,12 @@ def make_financing_decision(
     risk_result,
     gst_result,
     duplicate_result,
-    bank_ledger_result=None
+    bank_ledger_result=None,
+    repayment_result=None
 ):
     """
     Determine financing decision and illustrative annual rate.
+    Missing verification data must never result in approval.
     """
 
     score = risk_result.get("risk_score", 100)
@@ -22,8 +24,14 @@ def make_financing_decision(
             "risk_level": "UNKNOWN"
         }
 
+    if repayment_result is None:
+        repayment_result = {
+            "risk_level": "UNKNOWN"
+        }
+
     bank_status = bank_ledger_result.get("status")
     bank_risk = bank_ledger_result.get("risk_level")
+    repayment_risk = repayment_result.get("risk_level")
 
     risk_flags = list(risk_result.get("risk_flags", []))
 
@@ -40,13 +48,15 @@ def make_financing_decision(
         decision = "REJECT"
         reason = "Invalid GSTIN or serious GST compliance issue."
 
-    # 2. Verification failures must never result in approval
+    # 2. Verification failures require manual review
     elif (
         duplicate_status == "UNABLE_TO_CHECK"
         or gst_status == "Verification Unavailable"
         or not gst_result.get("found", False)
+        or compliance_status is None
         or bank_status != "SUCCESS"
         or bank_risk == "UNKNOWN"
+        or repayment_risk == "UNKNOWN"
     ):
         decision = "REVIEW"
         reason = "One or more verification checks could not be completed."
@@ -59,6 +69,10 @@ def make_financing_decision(
     elif bank_risk == "HIGH":
         decision = "REVIEW"
         reason = "High bank ledger risk requires manual underwriting review."
+
+    elif repayment_risk == "HIGH":
+        decision = "REVIEW"
+        reason = "Poor repayment history requires manual underwriting review."
 
     elif score <= 10:
         decision = "APPROVE"

@@ -58,22 +58,38 @@ def gst_node(state: InvoiceRiskState):
     }
 
 
+
+
 def build_combined_gst(seller_gst, buyer_gst):
     """
     Combine seller and buyer GST verification results.
-
-    verify_gstin() returns 'valid_format'.
-    Downstream modules receive 'format_valid'.
+    Distinguish unavailable verification from confirmed non-compliance.
     """
 
+    seller_status = seller_gst.get("status")
+    buyer_status = buyer_gst.get("status")
+
+    seller_found = seller_gst.get("found", False)
+    buyer_found = buyer_gst.get("found", False)
+
+    seller_format_valid = seller_gst.get("valid_format", False)
+    buyer_format_valid = buyer_gst.get("valid_format", False)
+
     verification_unavailable = (
-        seller_gst.get("status") == "Verification Unavailable"
-        or buyer_gst.get("status") == "Verification Unavailable"
+        seller_status == "Verification Unavailable"
+        or buyer_status == "Verification Unavailable"
+        or not seller_found
+        or not buyer_found
+    )
+
+    confirmed_non_compliant = (
+        seller_gst.get("compliance_status") == "Non-Compliant"
+        or buyer_gst.get("compliance_status") == "Non-Compliant"
     )
 
     both_active = (
-        seller_gst.get("status") == "Active"
-        and buyer_gst.get("status") == "Active"
+        seller_status == "Active"
+        and buyer_status == "Active"
     )
 
     both_compliant = (
@@ -81,27 +97,37 @@ def build_combined_gst(seller_gst, buyer_gst):
         and buyer_gst.get("compliance_status") == "Compliant"
     )
 
+    if verification_unavailable:
+        combined_status = "Verification Unavailable"
+        combined_compliance = None
+
+    elif seller_status in ["Cancelled", "Suspended"]:
+        combined_status = seller_status
+        combined_compliance = "Non-Compliant"
+
+    elif buyer_status in ["Cancelled", "Suspended"]:
+        combined_status = buyer_status
+        combined_compliance = "Non-Compliant"
+
+    elif confirmed_non_compliant:
+        combined_status = "Active"
+        combined_compliance = "Non-Compliant"
+
+    elif both_active and both_compliant:
+        combined_status = "Active"
+        combined_compliance = "Compliant"
+
+    else:
+        combined_status = "Verification Unavailable"
+        combined_compliance = None
+
     return {
         "format_valid": (
-            seller_gst.get("valid_format", False)
-            and buyer_gst.get("valid_format", False)
+            seller_format_valid and buyer_format_valid
         ),
-        "found": (
-            seller_gst.get("found", False)
-            and buyer_gst.get("found", False)
-        ),
-        "status": (
-            "Verification Unavailable"
-            if verification_unavailable
-            else "Active"
-            if both_active
-            else "Cancelled"
-        ),
-        "compliance_status": (
-            "Compliant"
-            if both_compliant
-            else "Non-Compliant"
-        )
+        "found": seller_found and buyer_found,
+        "status": combined_status,
+        "compliance_status": combined_compliance
     }
 
 
@@ -157,17 +183,20 @@ def risk_node(state: InvoiceRiskState):
     }
 
 
+
 def decision_node(state: InvoiceRiskState):
     decision = make_financing_decision(
         state["risk_result"],
         state["combined_gst"],
         state["duplicate_result"],
-        state["bank_ledger_result"]
+        state["bank_ledger_result"],
+        state["repayment_result"]
     )
 
     return {
         "decision_result": decision
     }
+
 
 def report_node(state: InvoiceRiskState):
     report_path = generate_audit_report(

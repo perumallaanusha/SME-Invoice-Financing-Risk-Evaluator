@@ -14,6 +14,9 @@ bank_good = {
     "status": "SUCCESS",
     "risk_level": "LOW"
 }
+repayment_good = {
+    "risk_level": "LOW"
+}
 
 
 def run_decision_test(score, band, gst, duplicate):
@@ -24,11 +27,12 @@ def run_decision_test(score, band, gst, duplicate):
     }
 
     return make_financing_decision(
-        risk,
-        gst,
-        duplicate,
-        bank_good
-    )
+    risk,
+    gst,
+    duplicate,
+    bank_good,
+    repayment_good
+)
 
 
 def test_low_risk_approved():
@@ -82,3 +86,24 @@ def test_gst_verification_unavailable_requires_review():
     )
 
     assert result["decision"] == "REVIEW"
+def test_unknown_repayment_history_requires_review():
+    risk = {
+        "risk_score": 5,
+        "risk_band": "LOW",
+        "risk_flags": ["Repayment history unavailable"]
+    }
+
+    repayment_unknown = {
+        "risk_level": "UNKNOWN"
+    }
+
+    result = make_financing_decision(
+        risk,
+        gst_good,
+        duplicate_clear,
+        bank_good,
+        repayment_unknown
+    )
+
+    assert result["decision"] == "REVIEW"
+    assert result["recommended_annual_rate_percent"] is None
