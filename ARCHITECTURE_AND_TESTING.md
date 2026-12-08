@@ -1,4 +1,4 @@
-# Architecture and Testing Note
+﻿# Architecture and Testing Note
 
 ## 1. Architecture Overview
 
@@ -36,9 +36,9 @@ The risk score ranges from 0 to 100.
 
 | Score | Risk Band |
 |---|---|
-| 0–30 | LOW |
-| 31–60 | MEDIUM |
-| 61–100 | HIGH |
+| 0â€“30 | LOW |
+| 31â€“60 | MEDIUM |
+| 61â€“100 | HIGH |
 
 The scoring model considers:
 
@@ -66,7 +66,7 @@ The project includes automated tests for important components, including:
 
 The latest verified full test run completed with:
 
-**5 passed in 2.57 seconds.**
+**18 passed in 2.74 seconds.**
 
 The five tests discovered by the current pytest run cover:
 
@@ -119,3 +119,5 @@ Run automated tests:
 ```bash
 python -m pytest -v
 ```
+
+

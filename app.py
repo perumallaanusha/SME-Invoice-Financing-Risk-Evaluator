@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 
 from agent.workflow import run_invoice_evaluation
+from database.db import initialize_database
 
 
 st.set_page_config(
@@ -11,6 +12,12 @@ st.set_page_config(
     page_icon="📊",
     layout="wide"
 )
+# Initialize SQLite database and load mock records.
+try:
+    initialize_database()
+except Exception as exc:
+    st.error(f"Database initialization failed: {exc}")
+    st.stop()
 
 st.title("SME Vendor Invoice Financing Risk Evaluator")
 
