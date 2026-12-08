@@ -1,0 +1,27 @@
+
+[
+  {
+    "gstin": "36ABCDE1234F1Z5",
+    "business_name": "ABC Traders",
+    "status": "Active",
+    "compliance_status": "Compliant"
+  },
+  {
+    "gstin": "29PQRSX5678G1Z2",
+    "business_name": "XYZ Industries",
+    "status": "Active",
+    "compliance_status": "Compliant"
+  },
+  {
+    "gstin": "27LMNOP1234A1Z5",
+    "business_name": "Demo Supplies",
+    "status": "Cancelled",
+    "compliance_status": "Non-Compliant"
+  },
+  {
+    "gstin": "33ABCDE1234F1Z8",
+    "business_name": "Test Manufacturing",
+    "status": "Active",
+    "compliance_status": "Pending"
+  }
+]

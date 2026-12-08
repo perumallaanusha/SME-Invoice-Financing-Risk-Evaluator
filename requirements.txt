@@ -1,0 +1,8 @@
+
+streamlit
+langgraph
+pymupdf
+pandas
+pydantic
+reportlab
+python-dotenv

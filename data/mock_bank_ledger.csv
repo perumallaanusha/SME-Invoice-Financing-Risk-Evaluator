@@ -1,0 +1,20 @@
+
+vendor_gstin,transaction_date,description,credit_amount,debit_amount,closing_balance
+36ABCDE1234F1Z5,2026-06-30,Monthly business transactions,250000,180000,70000
+36ABCDE1234F1Z5,2026-07-31,Monthly business transactions,280000,190000,160000
+36ABCDE1234F1Z5,2026-08-31,Monthly business transactions,260000,200000,220000
+36ABCDE1234F1Z5,2026-09-30,Monthly business transactions,300000,210000,310000
+36ABCDE1234F1Z5,2026-10-31,Monthly business transactions,290000,200000,400000
+36ABCDE1234F1Z5,2026-11-30,Monthly business transactions,320000,220000,500000
+27LMNOP1234A1Z5,2026-06-30,Monthly business transactions,90000,120000,15000
+27LMNOP1234A1Z5,2026-07-31,Monthly business transactions,70000,110000,-25000
+27LMNOP1234A1Z5,2026-08-31,Monthly business transactions,85000,125000,-65000
+27LMNOP1234A1Z5,2026-09-30,Monthly business transactions,60000,115000,-120000
+27LMNOP1234A1Z5,2026-10-31,Monthly business transactions,75000,130000,-175000
+27LMNOP1234A1Z5,2026-11-30,Monthly business transactions,65000,125000,-235000
+33ABCDE1234F1Z8,2026-06-30,Monthly business transactions,180000,150000,30000
+33ABCDE1234F1Z8,2026-07-31,Monthly business transactions,190000,160000,60000
+33ABCDE1234F1Z8,2026-08-31,Monthly business transactions,170000,175000,55000
+33ABCDE1234F1Z8,2026-09-30,Monthly business transactions,200000,180000,75000
+33ABCDE1234F1Z8,2026-10-31,Monthly business transactions,160000,175000,60000
+33ABCDE1234F1Z8,2026-11-30,Monthly business transactions,185000,180000,65000
