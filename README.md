@@ -80,6 +80,8 @@ The system produces:
 | PDF Report Generation | ReportLab |
 | Testing | Pytest |
 
+## Project Structure
+
 SME-Invoice-Financing-Risk-Evaluator/
 │
 ├── agent/
@@ -104,8 +106,6 @@ SME-Invoice-Financing-Risk-Evaluator/
 │   └── check_db.py
 │
 ├── reports/
-│   └── Generated PDF audit reports
-│
 ├── samples/
 │   ├── valid_invoice.pdf
 │   ├── duplicate_invoice.pdf
