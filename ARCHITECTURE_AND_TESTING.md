@@ -36,9 +36,9 @@ The risk score ranges from 0 to 100.
 
 | Score | Risk Band |
 |---|---|
-| 0â€“30 | LOW |
-| 31â€“60 | MEDIUM |
-| 61â€“100 | HIGH |
+| 0–30 | LOW |
+| 31–60 | MEDIUM |
+| 61–100 | HIGH |
 
 The scoring model considers:
 
@@ -57,26 +57,22 @@ The model and financing rates are illustrative and are not calibrated lending pr
 
 The project includes automated tests for important components, including:
 
-- Audit report generation
+- Invoice extraction and validation
+- GSTIN validation and verification handling
+- Duplicate invoice detection
+- Repayment history analysis
 - Bank ledger analysis
-- Financing decision rules
-- Potential duplicate detection
 - Risk scoring and risk band boundaries
+- Financing decision rules
 - Workflow evaluation
+- Audit report generation
+- Safe handling of unavailable verification data
 
-The latest verified full test run completed with:
+The latest verified full automated test run completed successfully with:
 
-**18 passed in 2.74 seconds.**
+**22 passed in 2.08 seconds.**
 
-The five tests discovered by the current pytest run cover:
-
-1. Potential duplicate detection
-2. Repayment risk categories
-3. Risk band boundaries
-4. Bank ledger risk calculations
-5. Missing bank data handling
-
-The project also contains additional component and workflow test files that should be included in a broader test collection review.
+The tests validate individual components and important underwriting scenarios, including duplicate invoices, invalid GSTINs, unavailable verification data, and risk-based financing decisions.
 
 ## 5. Safe Failure and Limitations
 
@@ -90,6 +86,8 @@ The application is designed to avoid treating missing or unavailable verificatio
 - Confirmed duplicate invoices trigger a hard-stop rejection.
 - Serious GST issues can trigger a hard-stop rejection.
 - Uncertain verification results should not be treated as automatic approval.
+- Unavailable repayment history is treated as UNKNOWN and requires manual review rather than automatic approval.
+
 
 ## 6. Data and Model Limitations
 

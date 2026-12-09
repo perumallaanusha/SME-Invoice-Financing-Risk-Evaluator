@@ -2,6 +2,15 @@
 
 An AI-assisted invoice financing risk evaluation application that analyzes vendor invoices, validates GSTIN information against mock records, detects potential duplicate invoices, evaluates repayment history and bank ledger activity, and generates transparent underwriting decisions with PDF audit reports.
 
+## Live Demo
+
+Try the deployed application:
+
+https://sme-invoice-risk-evaluator.streamlit.app/
+
+Note: The application may take a short time to wake up after inactivity.
+
+
 ## Project Overview
 
 The SME Vendor Invoice Financing Risk Evaluator helps demonstrate how invoice financing applications can be assessed using structured data validation, rule-based risk scoring, and an automated workflow.
@@ -18,6 +27,7 @@ The system produces:
 - Financing decision: APPROVE, REVIEW, or REJECT
 - Recommended illustrative discounting rate for approved applications
 - Downloadable PDF underwriting audit report
+
 
 ## Key Features
 
@@ -70,9 +80,6 @@ The system produces:
 | PDF Report Generation | ReportLab |
 | Testing | Pytest |
 
-## Project Structure
-
-```text
 SME-Invoice-Financing-Risk-Evaluator/
 │
 ├── agent/
@@ -105,28 +112,65 @@ SME-Invoice-Financing-Risk-Evaluator/
 │   ├── invalid_gstin_invoice.pdf
 │   └── generate_invoices.py
 │
-├── app.py
-├── requirements.txt
+├── ARCHITECTURE_AND_TESTING.md
+├── .gitattributes
 ├── .gitignore
-└── README.md
-```
+├── app.py
+├── README.md
+└── requirements.txt
 
 ## System Architecture
 
+The SME Vendor Invoice Financing Risk Evaluator uses a modular, LangGraph-based workflow to process invoice financing requests, perform verification checks, calculate risk, and generate an underwriting audit report.
+
+### Architecture Workflow
+
 ```mermaid
 flowchart TD
-    A[Invoice PDF Upload] --> B[Invoice Extraction]
-    B --> C[GSTIN Validation]
-    C --> D[Duplicate Detection]
-    D --> E[Repayment Analysis]
-    E --> F[Bank Ledger Analysis]
-    F --> G[Risk Scoring]
-    G --> H[Decision Engine]
-    H --> I[PDF Audit Report]
-    I --> J[Streamlit Results Dashboard]
+    A[Invoice PDF Upload] --> B[Streamlit Application]
+    B --> C[Invoice Extraction using PyMuPDF]
+    C --> D[GSTIN Validation and Mock GST Verification]
+    D --> E[Duplicate Invoice Detection]
+    E --> F[Vendor Repayment History Analysis]
+    F --> G[Bank Ledger Analysis]
+    G --> H[Risk Scoring Engine]
+    H --> I[Decision Engine]
+    I --> J[Underwriting Audit Report]
+    J --> K[Results Dashboard and PDF Download]
+
+    D -.-> L[(SQLite Database)]
+    E -.-> L
+    F -.-> L
+    G -.-> M[Mock Bank Ledger CSV]
+    D -.-> N[Mock GST Records JSON]
 ```
 
-The workflow coordinates the evaluation stages and combines their results to produce an auditable financing assessment.
+### Core Components
+
+1. **Streamlit Application:** Provides the user interface for uploading invoice PDFs and viewing underwriting results.
+2. **Invoice Extraction:** Uses PyMuPDF to extract invoice details, including invoice number, GSTINs, invoice date, due date, and amounts.
+3. **GSTIN Validation:** Checks GSTIN format and verifies records against the synthetic GST database.
+4. **Duplicate Detection:** Checks previously funded invoices to identify confirmed duplicate invoice numbers and potential amount matches.
+5. **Repayment Analysis:** Evaluates vendor repayment history, including on-time payments, late payments, defaults, and repayment ratio.
+6. **Bank Ledger Analysis:** Analyzes six months of synthetic bank transactions to calculate cash flow indicators and an illustrative default-risk estimate.
+7. **Risk Scoring Engine:** Combines verification results and financial indicators to calculate a risk score from 0 to 100.
+8. **Decision Engine:** Applies risk rules and verification checks to recommend APPROVE, REVIEW, or REJECT, with an illustrative discounting rate for approved cases.
+9. **Audit Report Generation:** Uses ReportLab to generate a downloadable PDF report containing extracted details, verification results, risk flags, score, and final decision.
+
+### Technology and Data Flow
+
+- **Frontend:** Streamlit
+- **Workflow orchestration:** LangGraph
+- **Invoice processing:** PyMuPDF
+- **Data processing:** Python and pandas
+- **Data validation:** Pydantic
+- **Database:** SQLite
+- **Report generation:** ReportLab
+- **Input data:** Uploaded invoice PDFs, synthetic GST records, repayment history, and mock bank ledger entries.
+
+Each processing stage passes its results to the next stage through the workflow. The final decision and supporting risk flags are displayed in the dashboard and included in the generated PDF audit report.
+
+**Important:** GST and bank ledger records are synthetic demonstration data. GSTIN checks do not connect to the live government GST portal. Risk scores, default-risk estimates, and financing rates are illustrative and are not calibrated lending or credit decisions.
 
 ## Installation and Setup
 
@@ -205,6 +249,7 @@ Confirmed duplicates and serious GST issues can trigger hard-stop rejection rule
 
 These rates are demonstration values, not actual lender quotations.
 
+
 ## Testing
 
 Run the automated test suite:
@@ -213,9 +258,9 @@ Run the automated test suite:
 python -m pytest -v
 ```
 
-The currently verified test run completed with **5 passed**.
+The latest verified automated test run completed successfully with **22 passed**.
 
-Tests cover duplicate detection, repayment risk categories, risk band boundaries, bank ledger risk calculations, and safe handling of missing bank data.
+Tests cover invoice processing, duplicate detection, GST validation and verification handling, repayment risk analysis, bank ledger calculations, risk scoring, decision engine rules, and safe handling of unavailable verification data.
 
 ## Safety, Assumptions and Limitations
 
