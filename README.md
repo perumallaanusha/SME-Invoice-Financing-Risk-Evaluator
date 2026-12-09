@@ -136,25 +136,7 @@ The SME Vendor Invoice Financing Risk Evaluator uses a modular, LangGraph-based 
 
 ![SME Invoice Financing Risk Evaluator Architecture](images/architecture.png)
 
-```mermaid
-flowchart TD
-    A[Invoice PDF Upload] --> B[Streamlit Application]
-    B --> C[Invoice Extraction using PyMuPDF]
-    C --> D[GSTIN Validation and Mock GST Verification]
-    D --> E[Duplicate Invoice Detection]
-    E --> F[Vendor Repayment History Analysis]
-    F --> G[Bank Ledger Analysis]
-    G --> H[Risk Scoring Engine]
-    H --> I[Decision Engine]
-    I --> J[Underwriting Audit Report]
-    J --> K[Results Dashboard and PDF Download]
 
-    D -.-> L[(SQLite Database)]
-    E -.-> L
-    F -.-> L
-    G -.-> M[Mock Bank Ledger CSV]
-    D -.-> N[Mock GST Records JSON]
-```
 
 ### Core Components
 
