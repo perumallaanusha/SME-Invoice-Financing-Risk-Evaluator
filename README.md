@@ -10,7 +10,6 @@ https://sme-invoice-risk-evaluator.streamlit.app/
 
 Note: The application may take a short time to wake up after inactivity.
 
-
 ## Project Overview
 
 The SME Vendor Invoice Financing Risk Evaluator helps demonstrate how invoice financing applications can be assessed using structured data validation, rule-based risk scoring, and an automated workflow.
@@ -18,6 +17,7 @@ The SME Vendor Invoice Financing Risk Evaluator helps demonstrate how invoice fi
 Users can upload an invoice PDF and evaluate the vendor through an interactive Streamlit application.
 
 The system produces:
+
 - Extracted invoice information
 - Seller and buyer GSTIN validation results
 - Duplicate invoice detection results
@@ -28,41 +28,47 @@ The system produces:
 - Recommended illustrative discounting rate for approved applications
 - Downloadable PDF underwriting audit report
 
-
 ## Key Features
 
 ### 1. Invoice Data Extraction
+
 - Extracts invoice number, dates, seller and buyer details, GSTINs, line-item information, and invoice amounts.
 - Uses PyMuPDF for PDF text extraction.
 - Handles missing or unreadable invoice information with explicit errors.
 
 ### 2. GSTIN Validation
+
 - Checks the basic GSTIN format.
 - Compares GSTIN details with locally stored mock GST records.
 - Identifies inactive and non-compliant mock records.
 - Reports unavailable verification rather than assuming a successful verification.
 
 ### 3. Duplicate Invoice Detection
+
 - Checks previously funded invoices.
 - Identifies confirmed duplicates using seller GSTIN and invoice number.
 - Flags potential duplicate amount matches for further investigation.
 
 ### 4. Repayment History Analysis
+
 - Evaluates vendor repayment records.
 - Categorizes repayment behaviour as LOW, MEDIUM, HIGH, or UNKNOWN risk.
 
 ### 5. Six-Month Bank Ledger Analysis
+
 - Analyzes six months of mock bank ledger entries.
 - Evaluates credits, debits, net cash flow, closing balances, and negative-balance patterns.
 - Produces an illustrative heuristic default-risk indicator.
 
 ### 6. Risk Scoring and Decision Engine
+
 - Calculates a transparent risk score between 0 and 100.
 - Assigns LOW, MEDIUM, or HIGH risk bands.
 - Applies explicit hard-stop and review rules.
 - Provides financing decisions and illustrative rates for approved cases.
 
 ### 7. PDF Audit Reports
+
 - Generates downloadable underwriting audit reports.
 - Includes extracted invoice information, verification results, risk indicators, and the final decision.
 
@@ -82,6 +88,7 @@ The system produces:
 
 ## Project Structure
 
+```text
 SME-Invoice-Financing-Risk-Evaluator/
 │
 ├── agent/
@@ -106,6 +113,7 @@ SME-Invoice-Financing-Risk-Evaluator/
 │   └── check_db.py
 │
 ├── reports/
+│
 ├── samples/
 │   ├── valid_invoice.pdf
 │   ├── duplicate_invoice.pdf
@@ -118,12 +126,15 @@ SME-Invoice-Financing-Risk-Evaluator/
 ├── app.py
 ├── README.md
 └── requirements.txt
+```
 
 ## System Architecture
 
 The SME Vendor Invoice Financing Risk Evaluator uses a modular, LangGraph-based workflow to process invoice financing requests, perform verification checks, calculate risk, and generate an underwriting audit report.
 
 ### Architecture Workflow
+
+![SME Invoice Financing Risk Evaluator Architecture](images/architecture.png)
 
 ```mermaid
 flowchart TD
@@ -230,6 +241,7 @@ The risk scoring model uses the following categories:
 | 61–100 | HIGH |
 
 The score considers:
+
 - GST verification
 - Duplicate detection
 - Repayment history
@@ -248,7 +260,6 @@ Confirmed duplicates and serious GST issues can trigger hard-stop rejection rule
 | HIGH | 22% |
 
 These rates are demonstration values, not actual lender quotations.
-
 
 ## Testing
 
@@ -290,4 +301,3 @@ GitHub: [perumallaanusha](https://github.com/perumallaanusha)
 ---
 
 *Developed as an AI Agent Development project demonstrating invoice analysis, risk evaluation, workflow orchestration, and underwriting audit reporting.*
-
